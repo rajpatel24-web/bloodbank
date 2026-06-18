@@ -1,0 +1,519 @@
+/* Donor Health Form - Professional Theme-Aware Styling */
+:root {
+  --form-bg: #ffffff;
+  --form-text: #1e293b;
+  --form-muted: #64748b;
+  --form-border: #e2e8f0;
+  --form-input: #f8fafc;
+  --form-accent: #e63946;
+  --form-accent-soft: #fdf2f2;
+  --form-success: #10b981;
+  --form-success-soft: #f0fdf4;
+  --form-card-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] {
+  --form-bg: #1e1e1e;
+  --form-text: #f1f5f9;
+  --form-muted: #94a3b8;
+  --form-border: #334155;
+  --form-input: #2d2d2d;
+  --form-accent-soft: rgba(230, 57, 70, 0.1);
+  --form-success-soft: rgba(16, 185, 129, 0.1);
+  --form-card-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.donor-form-container {
+  max-width: 850px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: var(--form-text);
+}
+
+/* Identity Banner */
+.donor-identity-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--form-bg);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: var(--form-card-shadow);
+  margin-bottom: 2rem;
+  border: 1px solid var(--form-border);
+}
+
+.identity-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.identity-info .badge {
+  background: var(--form-accent);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.identity-info p {
+  margin: 0;
+  color: var(--form-text);
+  font-size: 0.95rem;
+}
+
+.secure-badge {
+  color: var(--form-success);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Form Header & Stepper */
+.donor-form-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.donor-form-header h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--form-text);
+  margin-bottom: 2rem;
+}
+
+.stepper {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.stepper .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  max-width: 120px;
+  position: relative;
+}
+
+.stepper .step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 70%;
+  width: 100%;
+  height: 2px;
+  background: var(--form-border);
+  z-index: 0;
+}
+
+.stepper .num {
+  width: 36px;
+  height: 36px;
+  background: var(--form-bg);
+  border: 2px solid var(--form-border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--form-muted);
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s;
+}
+
+.stepper .step.active .num {
+  background: var(--form-accent);
+  color: white;
+  border-color: var(--form-accent);
+}
+
+.stepper .step.complete .num {
+  background: var(--form-success);
+  color: white;
+  border-color: var(--form-success);
+}
+
+.stepper .label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--form-muted);
+}
+
+.stepper .step.active .label {
+  color: var(--form-accent);
+}
+
+/* Form Content */
+.donor-health-form {
+  background: var(--form-bg);
+  border-radius: 20px;
+  box-shadow: var(--form-card-shadow);
+  padding: 2.5rem;
+  border: 1px solid var(--form-border);
+}
+
+.step-content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: var(--form-text);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  color: var(--form-text);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--form-border);
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s;
+  background: var(--form-input);
+  color: var(--form-text);
+}
+
+.form-group input:focus {
+  border-color: var(--form-accent);
+  background: var(--form-bg);
+  outline: none;
+}
+
+.input-locked {
+  background: var(--form-input) !important;
+  border-color: var(--form-border) !important;
+  color: var(--form-muted) !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Medical Toggles */
+.toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.toggle-item input {
+  display: none;
+}
+
+.toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--form-input);
+  border: 2px solid var(--form-border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--form-text);
+}
+
+.toggle-item input:checked + .toggle-btn {
+  background: var(--form-bg);
+  border-color: var(--form-accent);
+  box-shadow: 0 4px 10px rgba(230, 57, 70, 0.1);
+}
+
+.toggle-btn .box {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--form-border);
+  border-radius: 6px;
+  background: var(--form-bg);
+}
+
+.toggle-item input:checked + .toggle-btn .box {
+  background: var(--form-accent);
+  border-color: var(--form-accent);
+}
+
+/* Verification Hub */
+.verification-hub {
+  background: var(--form-accent-soft);
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid var(--form-accent);
+}
+
+.aadhar-scan-box {
+  margin-top: 2rem;
+}
+
+.upload-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem;
+  border: 2px dashed var(--form-accent);
+  border-radius: 12px;
+  background: var(--form-bg);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.upload-inner:hover {
+  background: var(--form-accent-soft);
+}
+
+.upload-inner .icon {
+  font-size: 2.5rem;
+}
+
+/* Scanning Animation */
+.scanning-overlay {
+  padding: 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--form-bg);
+  border-radius: 12px;
+}
+
+.scanner-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--form-accent);
+  box-shadow: 0 0 15px var(--form-accent);
+  animation: scan 1.5s ease-in-out infinite;
+}
+
+@keyframes scan {
+  0% {
+    top: 0;
+  }
+  50% {
+    top: 90%;
+  }
+  100% {
+    top: 0;
+  }
+}
+
+/* Verified Comparison Card */
+.verified-view-card {
+  text-align: center;
+  padding: 1rem;
+}
+
+.match-status {
+  background: var(--form-bg);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--form-success);
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.1);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.status-badge.success {
+  background: var(--form-success);
+  color: white;
+}
+
+.comparison-box {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.comp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.comp-item span {
+  font-size: 0.75rem;
+  color: var(--form-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.comp-item strong {
+  font-size: 1.1rem;
+  color: var(--form-text);
+}
+
+.btn-retry {
+  background: transparent;
+  border: 1px solid var(--form-border);
+  color: var(--form-muted);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-retry:hover {
+  background: var(--form-bg);
+  border-color: var(--form-accent);
+  color: var(--form-accent);
+  transform: translateY(-1px);
+}
+
+/* Consent */
+.consent-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.consent-item input {
+  display: none;
+}
+
+.consent-check {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--form-input);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.consent-check .dot {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--form-border);
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--form-bg);
+}
+
+.consent-item input:checked + .consent-check {
+  background: var(--form-success-soft);
+  border-color: var(--form-success);
+}
+
+.consent-item input:checked + .consent-check .dot {
+  background: var(--form-success);
+  border-color: var(--form-success);
+}
+
+/* Navigation */
+.form-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+}
+
+.btn-pri {
+  background: var(--form-accent);
+  color: white;
+  padding: 1rem 2.5rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-pri:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(230, 57, 70, 0.3);
+}
+
+.btn-pri:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sub {
+  background: var(--form-bg);
+  color: var(--form-muted);
+  padding: 1rem 2.5rem;
+  border: 2px solid var(--form-border);
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-pri.finish {
+  background: var(--form-success);
+}
+
+/* Standardized Location Button */
+.btn-loc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 48px; /* Restored to standard input height */
+  padding: 0 1rem;
+  background: var(--form-input);
+  border: 2px solid var(--form-border);
+  color: var(--form-text);
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+}
+
+.btn-loc:hover:not(:disabled) {
+  border-color: var(--form-accent);
+}
+
+.btn-loc.active {
+  background: var(--form-success-soft);
+  border-color: var(--form-success);
+  color: var(--form-success);
+}
+
+.btn-loc:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .stepper {
+    flex-wrap: wrap;
+  }
+}
